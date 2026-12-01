@@ -65,6 +65,7 @@ public class TechnicianServiceImpl implements TechnicianService {
 		existing.setEmail(technicians.getEmail());
 		existing.setPhone(technicians.getPhone());
 		existing.setSpecialization(technicians.getSpecialization());
+		existing.setEmpcode(technicians.getEmpcode());
 		existing.setAvailable(technicians.getAvailable());
 		existing.setCity(technicians.getCity());
 		existing.setState(technicians.getState());
