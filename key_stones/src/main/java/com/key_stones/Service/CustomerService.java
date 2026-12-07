@@ -8,6 +8,8 @@ public interface CustomerService {
 	
 	public CustomerDTO createCustomer(CustomerDTO cus);
 	
+	CustomerDTO getCustomerByEmail(String email);
+	
 	public CustomerDTO updateCustomer(Long id,CustomerDTO cust);
 	
 	public CustomerDTO getCustomer(Long id);

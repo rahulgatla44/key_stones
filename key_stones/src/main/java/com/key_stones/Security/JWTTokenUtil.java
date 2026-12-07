@@ -36,7 +36,7 @@ public class JWTTokenUtil {
 		Map<String,Object>claim= new HashMap<>();
 		claim.put("role", user.getRole().name());
 		
-		Set<Permissions>perm= RoleBasedPermission.getRoleBasedPermissions().get(user.getRole().name());
+		Set<Permissions>perm= RoleBasedPermission.getRoleBasedPermissions().get(user.getRole());
 		
 		
 		Date now= new Date();

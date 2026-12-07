@@ -59,13 +59,17 @@ public class CustomerServiceImpl implements CustomerService {
 		return mapDTO(customer);
 		
 	}
+	
 	@Override
-    public CustomerDTO getCustomer(Long id) {
-		
-		Customer customer = customerRepo.findById(id)
-				.orElseThrow(()-> new RuntimeException("Customer not found"));
-		return mapDTO(customer);
+	public CustomerDTO getCustomerByEmail(String email) {
+
+	    Customer customer = customerRepo.findByUserEmail(email)
+	            .orElseThrow(() ->
+	                    new RuntimeException("Customer profile not found"));
+
+	    return mapDTO(customer);
 	}
+	
 	@Override
 	public List<CustomerDTO> getAlCustomer() {
 	    return customerRepo.findAll()

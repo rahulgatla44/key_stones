@@ -29,16 +29,22 @@ public class CustomerUserDetailsService implements UserDetailsService {
 
         UserAuth user = userRepo.findByUserEmail(username)
                 .orElseThrow(() ->
-                    new UsernameNotFoundException(
-                        "User not found: " + username));
+                        new UsernameNotFoundException(
+                                "User not found: " + username));
+        
+        if (user.getRole() == null) {
+            throw new UsernameNotFoundException(
+                "No role assigned to this account"
+            );
+        }
 
         Set<Permissions> permissions =
                 RoleBasedPermission.getRoleBasedPermissions()
-                    .getOrDefault(user.getRole(), Collections.emptySet());
+                        .getOrDefault(user.getRole(), Collections.emptySet());
 
         var authorities = permissions.stream()
                 .map(permission ->
-                    new SimpleGrantedAuthority(permission.name()))
+                        new SimpleGrantedAuthority(permission.name()))
                 .collect(Collectors.toSet());
 
         return new org.springframework.security.core.userdetails.User(
